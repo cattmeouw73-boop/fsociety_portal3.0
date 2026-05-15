@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>FSOCIETY_ACCESS</title>
+    <link rel="stylesheet" href="style.css"> <!-- Подключаем наши стили -->
+</head>
+<body>
+    <div class="login-box">
+        <img src="images/fsociety.png" style="width: 100px;"> <!-- Маска из папки images -->
+        <h2>ACCESS PORTAL v0.9</h2>
+        
+        <input type="text" id="user" placeholder="[ USERNAME ]">
+        <input type="password" id="pass" placeholder="[ PASSWORD ]">
+        
+        <button onclick="login()">[ LOGIN ]</button>
+        <p id="error" style="color: red;"></p>
+    </div>
+
+    <script>
+        function login() {
+            const u = document.getElementById('user').value;
+            const p = document.getElementById('pass').value;
+
+            // ЗДЕСЬ ТЫ ПРОПИСЫВАЕШЬ ДАННЫЕ ДЛЯ ДРУЗЕЙ
+            const users = {
+                "elliot": "mrrobot123",
+                "friend1": "777",
+                "admin": "root"
+            };
+
+            if (users[u] === p) {
+                window.location.href = "dashboard.html"; // Если верно — идем на вторую страницу
+            } else {
+                document.getElementById('error').innerText = "ACCESS DENIED.";
+            }
+        }
+    </script>
+</body>
+</html>

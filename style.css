@@ -1,0 +1,100 @@
+/* --- СТАРАЯ ЧАСТЬ (мы её полностью переписываем для центрирования) --- */
+
+/* Настройки для самого фона и размещения элементов */
+body {
+    background-color: #030303; /* Черный, как в терминале */
+    color: #45da8b; /* Хакерский зеленый */
+    font-family: 'Courier New', Courier, monospace; /* Шрифт терминала */
+    
+    /* ВОТ ЭТИ ЧЕТЫРЕ СТРОКИ СТАВЯТ ВСЁ ПО ЦЕНТРУ ЭКРАНА */
+    display: flex;
+    justify-content: center; /* Центр по горизонтали */
+    align-items: center;     /* Центр по вертикали */
+    height: 100vh;           /* На всю высоту окна браузера */
+    
+    margin: 0;
+    overflow: hidden; /* Убираем полосы прокрутки */
+    position: relative; /* Нужно для эффекта монитора */
+}
+
+/* Зловещий эффект мерцающих линий старого монитора (оставляем) */
+body::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+    background-size: 100% 3px;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* --- КОНТЕЙНЕР ДЛЯ ЛОГИНА (увеличиваем) --- */
+
+.login-box {
+    border: 1px solid #45da8b; /* Тонкая зеленая рамка */
+    padding: 60px; /* Больше отступов внутри */
+    background: rgba(0, 0, 0, 0.95); /* Почти черный, матовый */
+    text-align: center;
+    
+    /* Делаем коробку шире и больше */
+    width: 500px;
+    box-shadow: 0 0 30px rgba(69, 218, 139, 0.2); /* Легкое зеленое свечение */
+}
+
+/* Делаем маску FSOCIETY больше */
+.login-box img {
+    width: 150px; /* Было 100px, стало 150px */
+    margin-bottom: 30px; /* Больше отступ до текста */
+}
+
+/* Делаем заголовок больше и зловещее */
+.login-box h2 {
+    font-size: 2em; /* Крупный текст */
+    margin-bottom: 30px;
+    letter-spacing: 3px; /* Расстояние между буквами */
+}
+
+/* --- ПОЛЯ ВВОДА (убираем белый цвет, делаем больше) --- */
+
+input {
+    background: #0a0a0a; /* Очень темный, но не черный, фон поля */
+    border: 1px solid #45da8b; /* Зеленая рамка */
+    color: #45da8b; /* Зеленый текст внутри */
+    
+    /* Увеличиваем размер полей */
+    padding: 15px; /* Больше отступов внутри поля */
+    width: 100%; /* На всю ширину login-box */
+    font-size: 1.2em; /* Крупный шрифт */
+    
+    margin: 15px 0; /* Больше отступов между полями */
+    box-sizing: border-box; /* Чтобы padding не ломал ширину */
+    outline: none; /* Убираем стандартную синюю обводку браузера */
+}
+
+/* Кнопка входа (тоже больше) */
+button {
+    background: transparent;
+    border: 1px solid #45da8b;
+    color: #45da8b;
+    padding: 15px 40px; /* Крупная кнопка */
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: 0.2s;
+    margin-top: 20px;
+}
+
+button:hover {
+    background: #45da8b; /* При наведении заливаем зеленым */
+    color: #030303; /* Текст становится черным */
+}
+
+#error {
+    color: #ff4545; /* Зловещий красный */
+    margin-top: 15px;
+    font-weight: bold;
+}

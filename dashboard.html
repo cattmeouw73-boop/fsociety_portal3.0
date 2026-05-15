@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>FSOCIETY_DASHBOARD</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+    <header class="terminal-header">
+        <div class="fsociety-branding">
+            <img src="images/fsociety.png" alt="logo" class="fsociety-top-logo">
+            <div class="logo-text">
+                <h1>FSOCIETY_DASHBOARD</h1>
+                <p class="slogan">WE ARE FINALLY FREE. WE ARE FINALLY AWAKE.</p>
+            </div>
+        </div>
+        <div class="folder-navigation">
+            <button class="folder-btn active" onclick="filterFolder('all')">~ ALL ~</button>
+            <button class="folder-btn" onclick="filterFolder('ddos')">~ DDOS ~</button>
+            <button class="folder-btn" onclick="filterFolder('stealer')">~ STEALER ~</button>
+            <button class="folder-btn" onclick="filterFolder('other')">~ OTHER ~</button>
+        </div>
+    </header>
+
+    <div class="container-grid">
+        <div class="code-card ddos">
+            <div class="card-header">
+                <h3>[ UDP_FLOODER_V1 ]</h3>
+                <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+            </div>
+            <pre><code>python ddos_attack.py --target 127.0.0.1</code></pre>
+        </div>
+
+        <div class="code-card stealer">
+            <div class="card-header">
+                <h3>[ PASS_GRABBER ]</h3>
+                <button class="copy-btn" onclick="copyCode(this)">COPY</button>
+            </div>
+            <pre><code>import os, shutil
+# Твой зловещий код здесь...</code></pre>
+        </div>
+
+        </div>
+
+    <script>
+        function filterFolder(category) {
+            const cards = document.querySelectorAll('.code-card');
+            const btns = document.querySelectorAll('.folder-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+
+        function copyCode(button) {
+            const code = button.parentElement.nextElementSibling.innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const originalText = button.innerText;
+                button.innerText = "COPIED!";
+                button.style.color = "#ff4545";
+                setTimeout(() => {
+                    button.innerText = originalText;
+                    button.style.color = "#45da8b";
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
